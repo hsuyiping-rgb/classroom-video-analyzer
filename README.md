@@ -28,14 +28,38 @@ classroom-video-analyzer/
 
 ---
 
-## ⚙️ 系統依賴與安裝 (Dependencies)
+## 📥 安裝與設定 (Installation & Setup)
 
-本專案強烈推薦使用 [uv](https://github.com/astral-sh/uv) 進行 Python 依賴管理，以避免污染全域環境。
+要將此技能（Skill）安裝至您本機的 Gemini Agent 全域自訂路徑，以利於在任何工作區中直接呼叫，請遵循以下步驟：
 
-### 必要依賴 (System Prerequisites)
-*   **Python 3.8+**
-*   **yt-dlp**：用於下載影片。
-*   **ffmpeg**：用於音訊轉碼（必須在系統環境變數中可調用）。
+### 1. 複製專案至全域自訂技能路徑
+開啟終端機（如 PowerShell 或 CMD），執行以下指令將本專案 Clone 到您的全域設定目錄中：
+```powershell
+git clone https://github.com/hsuyiping-rgb/classroom-video-analyzer.git C:\Users\vm\.gemini\config\skills\classroom-video-analyzer
+```
+*(備註：若目錄中無 `skills` 資料夾，Git 會自動為您建立。)*
+
+### 2. 安裝環境依賴 (Prerequisites)
+確保您的系統上已安裝以下核心依賴：
+1. **Python 3.8+** 與 **[uv](https://github.com/astral-sh/uv)**：Python 依賴管理工具。
+2. **ffmpeg**：用於音訊轉碼。
+   * **Windows 安裝命令**：
+     ```powershell
+     winget install Gyan.FFmpeg
+     ```
+     *(安裝完後需重新開啟終端機以載入環境變數)*
+3. **yt-dlp**：用於下載影片音訊。
+
+### 3. 驗證全域安裝
+在您的終端機中執行以下命令，以確認 CLI 腳本可以成功載入與執行：
+```powershell
+uv run C:\Users\vm\.gemini\config\skills\classroom-video-analyzer\scripts\classroom_analyzer_helper.py --help
+```
+若成功輸出 CLI 的說明手冊（如下所示），代表安裝已順利完成！
+```text
+usage: classroom_analyzer_helper.py [-h] {fetch-audio,transcribe,generate-slides,generate-image} ...
+```
+之後，Gemini 系統在每次對話啟動時，皆會自動載入並辨識此目錄下的 `SKILL.md` 技能指引，您可以直接在對話中指示 AI Agent 執行該技能！
 
 ---
 
